@@ -49,7 +49,7 @@ class BertRegression(L.LightningModule):
 # LitServe API
 class SurgeryTimeAPI(LitAPI):
     def setup(self, device):
-        ckpt = hf_hub_download("Heng666/bert-regression", "model.ckpt")
+        ckpt = hf_hub_download("Heng666/bert-regression", "model.ckpt") #/mnt/model
         
         self.model = BertRegression.load_from_checkpoint(ckpt)
         
@@ -112,11 +112,6 @@ if __name__ == "__main__":
         devices=1,
         callbacks=[PredictionTimeLogger()],
         loggers=[io_logger],
-        model_metadata={
-            "name": "Heng666/bert-regression", 
-            "version": "v0.0.1",
-            "description": "A BERT-based regression model for predicting surgery time.",
-            "uploadDate": "2025-07-06",
-        }
+        model_metadata={"name": "Heng666/bert-regression", "version": "v0.0.1"}
     )
     server.run(port=8080)
